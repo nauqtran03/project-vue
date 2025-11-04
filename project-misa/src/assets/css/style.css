@@ -1,0 +1,808 @@
+/* 1. GLOBAL RESET & UTILITIES (Từ common.css cũ) */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-size: 13px;
+  font-family: Inter, Helvetica, Arial, sans-serif ;
+}
+
+body {
+  display: block;
+  overflow: hidden;
+  /* Ngăn body cuộn */
+}
+
+.container {
+  width: 100%;
+  height: 100vh;
+  /* background-color: rgba(146, 251, 255, 0.363); Bỏ màu này */
+}
+
+/* 2. HEADER */
+.header {
+  height: 48px;
+  background-color: rgb(255, 255, 255);
+  padding: 5px 20px;
+  flex-shrink: 0;
+  /* Ngăn header bị co lại */
+}
+
+.header-left {
+  height: 30px;
+  padding: 8px 16px;
+}
+
+.header-left p {
+  font-size: 18px;
+}
+
+.header-right {
+  height: 30px;
+  padding: 8px 0;
+}
+
+/* Bỏ padding ngang */
+.header-right a {
+  font-size: 15px;
+  color: rgb(94, 93, 93);
+  margin-right: 20px;
+}
+
+.header-right a:hover {
+  color: rgb(58, 148, 250);
+}
+
+.header-right a:hover i {
+  background-color: rgb(58, 148, 250);
+}
+
+.header-right button {
+  margin: 0 10px;
+}
+
+.button-header {
+  border-radius: 4px;
+  /* Bo góc tròn cho toàn bộ group */
+  overflow: hidden;
+  /* Quan trọng: để cắt góc bên trong */
+  /* display: inline-flex;  Nếu bạn muốn nút chỉ rộng vừa đủ nội dung */
+}
+
+.searchbar {
+  margin-left: 30px;
+  background-color: rgba(0, 0, 0, 0.1);
+  width: 350px;
+  border-radius: 5px;
+  flex-direction: row;
+  
+  /* Đảm bảo 2 class d-flex và align-items-center
+     đang hoạt động. Thêm 2 dòng này nếu
+     bạn xóa class d-flex khỏi HTML */
+  display: flex;
+  align-items: center;
+}
+
+.searchbar input {
+  border: none;
+  padding: 3px;
+  outline: none;
+  color: #a8afba;
+  background-color: #f2f2f2;
+  font-size: 14px;
+  flex-grow: 1; 
+}
+
+.searchbar .icon-lookup {
+  color: #999;
+}
+
+.user {
+  margin-left: 30px !important;
+}
+
+.btn-menu {
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+  color: rgb(94, 93, 93);
+}
+
+
+
+/* 3. CONTENT WRAPPER (Chứa Sidebar và Main Content) */
+.content {
+  /* flex: 1; Đã có flex1 trong HTML */
+  overflow: hidden;
+  /* Ngăn content bị tràn */
+}
+
+/* 4. SIDEBAR */
+.sidebar {
+  background-color: blueviolet;
+  width: 233px;
+  height: 100%;
+  
+}
+.image-sidebar {
+  background-color: #1f1f1f; 
+  position: relative;
+  width: 233px;
+  height: 100%;
+  background: linear-gradient(to bottom, #2f2f2f, #e6b9b8); 
+  overflow: hidden;
+  color: #fff;
+}
+
+/* Thu gọn sidebar */
+/* 1. Định nghĩa trạng thái thu gọn cho .image-sidebar */
+/* Class 'is-collapsed' này sẽ được JavaScript thêm vào/xóa đi */
+.image-sidebar.is-collapsed {
+    width: 80px; 
+}
+
+/* Ẩn chữ trong các mục menu khi sidebar thu gọn */
+.image-sidebar.is-collapsed .menu-item span {
+    display: none;
+}
+
+/* Ẩn chữ "Thu gọn" / "Mở rộng" của nút */
+.image-sidebar.is-collapsed .collapse-btn .btn-text {
+    display: none;
+}
+
+/* Căn giữa icon của nút khi chữ đã bị ẩn */
+/* Nó sẽ ghi đè lên 'justify-content: flex-start' của bạn */
+.image-sidebar.is-collapsed .collapse-btn {
+    justify-content: center;
+}
+
+/* 5. Xoay icon mũi tên 180 độ */
+.image-sidebar.is-collapsed .collapse-btn i {
+  margin-right: 0;
+    transform: rotate(180deg);
+    transition: transform 0.1s ; /* Thêm hiệu ứng xoay mượt */
+}
+.image-sidebar.is-collapsed .menu-item i{
+  margin-right: 0;
+  text-align: center;
+}
+
+.image-sidebar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("../images/event-sidebar.svg") no-repeat center bottom;
+  background-size: cover;
+  opacity: 0.7; 
+  pointer-events: none; 
+  z-index: 0;
+}
+
+/* Phủ nền cho sidebar */
+.image-sidebar::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.4); 
+    pointer-events: none;
+    z-index: 1; /* Đặt trên hình ảnh, dưới menu */
+}
+.sidebar-footer {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 85%;
+  display: flex;
+  justify-content: center;
+  z-index: 2;
+}
+.sidebar.collapsed {
+  width: 60px;
+  transition: width 0.3s ease;
+}
+
+.menu-list {
+  width: 100%;
+  list-style: none;
+  padding: 0;
+  position: absolute;
+  z-index: 1;
+  overflow-y: auto;
+  flex-grow: 1;
+  padding: 32px 0 16px;
+  /* Cho phép list dài thì cuộn */
+}
+
+.menu-item {
+    padding: 8px 12px;
+    margin: 0px 12px 12px;
+    border-radius: 6px; 
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    transition: background-color 0.2s, color 0.2s;
+    position: relative;
+    font-weight: bold;
+    color: #fff; /* Đặt màu chữ mặc định là trắng */
+}
+
+.menu-item i {
+  font-size: 14px;
+  text-align: center;
+}
+
+.menu-item span {
+  font-size: 14px;
+  font-weight: 500;
+  margin-left: 12px;
+  color: #c5ccd5;
+}
+
+.menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1 );
+}
+
+.menu-item.active {
+    background-color: #2680EB; 
+    color: #fff;
+}
+
+
+
+.collapse-btn {
+  width: 100%;
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  padding: 10px 10px;
+  font-size: 14px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 8px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.collapse-btn i {
+  font-size: 13px;
+}
+
+/* 5. MAIN CONTENT AREA (ĐÃ SỬA LỖI CHIỀU CAO) */
+.main-content {
+  flex: 1;
+  background-color: #f5f7fb;
+  padding: 0 24px;
+  box-shadow: inset 0 1px 0 rgba(0, 0, 0, 0.05);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  /* Quan trọng */
+  min-width: 0;
+  /* Quan trọng cho overflow-x */
+}
+
+.content-header {
+  padding: 18px 0;
+  flex-shrink: 0;
+  /* Ngăn header co lại */
+}
+
+.content-body {
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  min-height: 0;
+  /* Quan trọng */
+  background-color: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.filter-bar {
+  padding: 16px ;
+  height: 64px;
+  flex-shrink: 0;
+  /* Ngăn filter co lại */
+}
+
+.search-filter {
+  width: 298px;
+  position: relative;
+}
+
+.search-filter input {
+  padding: 6px 16px 6px 34px;
+  height: 35px;
+  border-radius: 6px;
+  border: 1px solid #d1d5db;
+  background-color: #fff;
+  outline: none;
+  font-size: 14px;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-weight: 500px;
+  text-overflow: ellipsis;
+}
+
+.search-filter i {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #9ca3af;
+}
+
+
+
+/* 6. TABLE  */
+.candidates-table {
+  flex: 1 !important;
+  /* Quan trọng: Dãn ra */
+  overflow-y: auto;
+  /* Tự cuộn DỌC */
+  overflow-x: auto;
+  /* Tự cuộn NGANG */
+  min-width: 0;
+  min-height: 0;
+  /* Quan trọng */
+}
+
+.table {
+  min-width: 2500px;
+  /* Đặt đủ rộng cho 21 cột */
+  border-collapse: separate;
+  border-spacing: 0 8px;
+  /* Khoảng cách giữa các hàng */
+}
+
+.table thead tr th {
+  background-color: #f3f4f6;
+  color: #374151;
+  text-align: left;
+  padding: 12px 10px;
+  /* Tăng padding */
+  font-weight: 600;
+  border: none;
+  white-space: nowrap;
+  position: sticky;
+  /* Giữ header cố định khi cuộn dọc */
+  top: 0;
+  /* Giữ header cố định khi cuộn dọc */
+  z-index: 1;
+ 
+}
+
+/* Style cho checkbox header */
+.table thead th:first-child {
+  width: 40px;
+  /* Fix chiều rộng cột checkbox */
+  text-align: center;
+
+}
+
+.table thead th:first-child input {
+  cursor: pointer;
+}
+
+.table tbody tr {
+  background-color: #fff;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
+  /* Giảm shadow */
+  border-radius: 4px;
+  /* Giảm bo góc */
+  transition: background-color 0.1s ease;
+  /* Đổi hiệu ứng */
+}
+
+.table tbody tr:hover {
+  background-color: #f9fafb;
+  /* Thêm hiệu ứng hover */
+}
+
+.table td {
+  padding: 10px;
+  border: none;
+  /* Bỏ border */
+  border-bottom: 1px solid #e5e7eb;
+  /* Thêm border dưới nhẹ */
+  vertical-align: middle;
+  white-space: nowrap;
+
+  
+}
+
+/* Bỏ border đáy cho ô cuối cùng của hàng cuối cùng */
+.table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+/* Style cho checkbox body */
+.table tbody td:first-child {
+  text-align: center;
+}
+
+.table tbody td:first-child input {
+  cursor: pointer;
+}
+
+.table tr.highlight {
+  background-color: #fff7f7;
+}
+
+.candidate-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.avatar {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  border-radius: 50%;
+  background-color: #eee;
+  /* Màu nền mặc định */
+  color: #555;
+  font-size: 12px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.tag {
+  font-size: 11px;
+  color: #10b981;
+  margin-left: 5px;
+}
+/*rating star  */
+.rating .fas.fa-star {
+  color: #f5b301;
+  margin-right: 2px;
+}
+
+.rating .far.fa-star {
+  color: #ccc;
+  margin-right: 2px;
+}
+
+/* 7. PAGINATION */
+.pagination {
+  background-color: #fff;
+  /* Đổi màu nền */
+  padding: 10px 0;
+  /* Bỏ padding ngang */
+  margin-top: 15px;
+  /* Giữ khoảng cách */
+  border-top: 1px solid #e5e7eb;
+  /* Thêm border top nhẹ */
+  flex-shrink: 0;
+  /* Ngăn pagination co lại */
+}
+
+.pagination-controls select {
+  border-radius: 5px;
+  border: 1px solid #d1d5db;
+  padding: 5px 10px;
+  margin: 0 10px;
+}
+
+.pagination-controls span {
+  margin: 0 10px;
+  color: #6b7280;
+}
+
+.pagination-btn {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 5px;
+  color: #6b7280;
+}
+
+.pagination-btn:disabled {
+  opacity: 50%;
+}
+
+.icon-left,
+.icon-right {
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+  vertical-align: middle;
+}
+
+/* Style cho nút bị vô hiệu */
+
+/* 8. POPUP (MODAL) STYLES (Từ popup.css cũ) */
+.modal-backdrop {
+  display: none;
+  /* Ẩn mặc định */
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.5);
+  /* Màu đen mờ */
+  /* align-items, justify-content sẽ được thêm bởi class .is-open */
+}
+
+/* Class để hiển thị popup */
+.modal-backdrop.is-open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-container {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  width: 90%;
+  max-width: 560px;
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  border-bottom: 1px solid #e9ecef;
+}
+
+.modal-header h2 {
+  margin: 0;
+  font-size: 16px;
+  /* Tăng size */
+  font-weight: 600;
+}
+
+.modal-close-btn {
+  background: none;
+  border: none;
+  font-size: 20px;
+  /* Tăng size */
+  font-weight: bold;
+  color: #888;
+  cursor: pointer;
+  line-height: 1;
+  padding: 0;
+}
+
+.modal-body {
+  padding: 24px;
+  /* Tăng padding */
+  overflow-y: auto;
+}
+
+/* Grid cho form */
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  row-gap: 8px;
+  /* Thêm gap */
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group.col-span-2 {
+  grid-column: span 2;
+}
+
+.form-group label {
+  font-size: 13px;
+  /* Tăng size */
+  font-weight: 500;
+  /* Giảm weight */
+  margin-bottom: 6px;
+  color: #374151;
+}
+
+.form-group label .required {
+  color: red;
+  margin-left: 2px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 10px;
+  border-right: 1px solid #d1d5db;
+  font-size: 13px;
+  box-sizing: border-box;
+  background-color: #fff;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #80bdff;
+  outline: 0;
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+}
+
+/* Thêm hiệu ứng focus */
+.form-section {
+  grid-column: span 2;
+  margin-top: 16px;
+  margin-bottom: 8px;
+  font-size: 12px;
+  font-weight: bold;
+  color: #6c757d;
+  text-transform: uppercase;
+  padding-bottom: 4px;
+}
+
+hr.col-span-2 {
+  grid-column: span 2;
+  border: none;
+  border-top: 1px dashed #eee;
+  margin: 8px 0;
+}
+
+/* Style cho hr */
+.add-link {
+  grid-column: span 2;
+  margin-top: 0;
+  /* Bỏ margin top */
+  margin-bottom: 16px;
+  color: #007bff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.add-link:hover {
+  text-decoration: underline;
+}
+
+.modal-footer {
+  padding: 9px 24px !important;
+  border-top: 1px solid #dddde4;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  background-color: #f1f2f5;
+}
+
+/* Nút chung */
+.btn {
+    width: auto;
+    padding: 8px 12px;
+    border: none;
+    border-radius: 4px;
+    font-size: 14px !important;
+    font-weight: 500;
+    cursor: pointer;
+    height: 36px !important;
+    transition: background-color 0.2s;
+}
+
+/* Nút phụ (Hủy) */
+.btn-secondary {
+  background-color: #e9ecef;
+  color: #212529;
+  border: 1px solid #ced4da;
+}
+
+.btn-secondary:hover {
+  background-color: #d3d9df;
+}
+
+/* Nút chính (Lưu, Thêm) */
+.btn-primary {
+  background-color: #007bff;
+  color: white;
+  height: auto;
+  display: flex;
+  align-items: center;
+  /* Để padding quyết định chiều cao */
+}
+
+.btn-primary:hover {
+  background-color: #4097ff;
+}
+
+.btn-open-modal {
+  font-size: 13px;
+  padding: 8px 12px;
+  /* Giảm padding nút thêm */
+}
+
+/* Style cho các nút khác */
+.btn-normal {
+  padding: 8px;
+  width: 35px;
+  height: 35px;
+  background-color: transparent;
+  border: 1px solid #d1d5db;
+  /* Nhạt hơn */
+  border-radius: 5px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  color: #6b7280;
+}
+
+.btn-normal:hover {
+  background-color: #f3f4f6;
+}
+
+.border-right {
+  border-right: 1px solid rgba(255, 255, 255, 0.3);
+  /* Nhạt hơn */
+}
+
+.more-insert-option {
+  width: 40px !important;
+  height: 36px;
+  margin-left: -4px;
+  border-left: 1px solid #176cd1;
+  background: #2680eb !important;
+  border-top-right-radius: 3px;
+  border-bottom-right-radius: 3px;
+  justify-content: center;
+  display: flex;
+  z-index: 3;
+}
+/* more-insert-option */
+.more-insert-option:hover {
+  background-color: #4097ff;
+}
+
+/* sticky-col-right */
+.sticky-col-right {
+  position: sticky;
+  right: 0;
+  /* Ghim vào mép phải */
+  z-index: 10;
+  /* Đặt chiều rộng cố định để nó không đè lên cột khác */
+  width: 50px;
+  min-width: 50px;
+  max-width: 50px;
+  text-align: center;
+}
+
+/* * 3. XỬ LÝ NỀN (BACKGROUND) */
+
+/* 3a. Nền cho TIÊU ĐỀ (th) */
+thead .sticky-col-right {
+  background-color: #f7f9fc;
+  z-index: 11;
+}
+
+/* 3b. Nền cho CÁC DÒNG (td) MẶC ĐỊNH */
+tbody tr td.sticky-col-right {
+  background-color: #ffffff;
+}
+
+
+
+/* 3d. Nền cho DÒNG KHI HOVER  */
+tbody tr:hover td.sticky-col-right {
+ 
+  background-color: #e6f7ff;
+
+}
+

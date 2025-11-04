@@ -1,0 +1,276 @@
+.icon-application {
+	mask-image: url('@/assets/icons/ICON_system.svg');
+	mask-repeat: no-repeat;
+	mask-position: -1px -1px;
+	background-color: black;
+	width: 17px;
+	height: 18px;
+}
+
+.icon-lookup {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -1px -658px;
+	background-color: rgb(94, 93, 93);
+	width: 17px;
+	height: 16px;
+}
+
+.icon-web-mouse {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: 0 -608px;
+	background-color: rgb(94, 93, 93);
+	width: 21px;
+	height: 21px;
+	margin-right: 5px;
+}
+
+.icon-speaker {
+	mask-image: url('@/assets/icons/icon_speaker.svg');
+	mask-repeat: no-repeat;
+	mask-position: -2px -3px;
+	background-color: rgb(94, 93, 93);
+	width: 20px;
+	height: 18px;
+}
+
+.icon-logo{
+	background: url('@/assets/icons/logo.svg') no-repeat 0 0;
+	background-size: 70%;
+	width: 48px;
+	height: 48px;
+	margin: 12px 0 0 20px;
+}
+
+.icon-store{
+	background: url('@/assets/icons/icon_store.svg') no-repeat 0 0;
+	width: 20px;
+	height: 20px;
+}
+
+.icon-mess{
+	background: url('@/assets/icons/icon_mess.svg') no-repeat -2px -2px;
+	width: 20px;
+	height: 20px;
+}
+
+.icon-notification {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -2px -634px;
+	background-color: rgb(94, 93, 93);
+	width: 20px;
+	height: 21px;
+}
+
+.icon-more {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -50px -610px;
+	background-color: rgb(94, 93, 93);
+	width: 20px;
+	height: 20px;
+}
+
+
+.icon-filter{
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -42px -658px;
+	background-color: rgb(94, 93, 93);
+	width: 16px;
+	height: 16px;
+}
+.icon-export{
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -62px -658px;
+	background-color: rgb(94, 93, 93);
+	width: 16px;
+	height: 16px;
+}
+.icon-view{
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -4px -849px;
+	background-color: rgb(94, 93, 93);
+	width: 17px;
+	height: 15px;
+}
+.icon-settings{
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -102px -678px;
+	background-color: rgb(94, 93, 93);
+	width: 16px;
+	height: 16px;
+
+}
+
+.icon-down{
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -35px -807px;
+	background-color: #c5ccd5;
+	width: 13px;
+	height: 7px;
+}
+
+/* icon tin tuyển dụng */
+.icon-clipboard-list {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -94px -113px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon ứng viên */
+.icon-user {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -24px -112px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon lịch */
+.icon-calendar-alt {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -144px -113px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon kho tiềm năng */
+.icon-puzzle-piece {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: 0px -112px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon chiến dịch tuyển dụng */
+.icon-resources {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -73px -633px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon công việc */
+.icon-check-square {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -336px -113px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon marketing */
+.icon-marketing {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -160px -248px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon trao đổi công việc */
+.icon-comment-dots {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -72px -845px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon báo cáo */
+.icon-chart-bar {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -72px -113px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon thiết lập */
+.icon-setting{
+	mask: url('@/assets/icons/ICON.svg') no-repeat 0px -136px;
+	background-color: #c5ccd5;
+	width: 24px;
+	height: 24px;
+}
+/* icon kiến thức hữu ích */
+.icon-knowledge{
+	background: url('@/assets/icons/icon_knowledge.svg') no-repeat -2px 0;
+	width: 24px;
+	height: 24px;
+}
+/* icon add */
+.icon-add{
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -20px -656px;
+	background-color: #c5ccd5;
+	width: 20px;
+	height: 20px;
+}
+.icon-three-dots {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -362px -624px;
+	background-color: #fff;
+	width: 16px;
+	height: 4px;
+}
+
+.icon-collapse {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -66px -700px;
+	background-color: #fff;
+	width: 7px;
+	height: 12px;
+}
+
+.icon-left {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -66px -700px;
+	background-color: #3d3737;
+	width: 7px;
+	height: 12px;
+}
+.icon-right {
+	mask-image: url('@/assets/icons/ICON.svg');
+	mask-repeat: no-repeat;
+	mask-position: -46px -700px;
+	background-color: #3d3737;
+	width: 8px;
+	height: 12px;
+}
+
+.icon-tick{
+	mask: url('@/assets/icons/ICON.svg') no-repeat -207px -32px;
+	background-color: #65c28d;
+	width: 12px;
+	height: 9px;
+}
+
+.icon-new-dot{
+	mask: url('@/assets/icons/ICON.svg') no-repeat -115px -83px;
+	background-color: #3d3737;
+	width: 10px;
+	height: 10px;
+}
+.icon-dot-immport {
+	background: url('@/assets/icons/ICON.svg') no-repeat -166px -38px;
+	width: 15px;
+	height: 4px;
+	min-width: 15px;
+}
